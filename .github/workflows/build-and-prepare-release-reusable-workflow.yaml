@@ -74,6 +74,11 @@ on:
         required: false
         type: string
         default: ''
+      comment-label:
+        description: 'Optional comment label to use instead of "version". If omitted "version" is used.'
+        required: false
+        type: string
+        default: 'version'
     secrets:
       workflow-token:
         required: true
@@ -158,7 +163,7 @@ jobs:
 
       - name: Update version comment
         run: |
-          sed -i 's/# version: .*/# version: ${{ inputs.release-version }}/' './${{ inputs.gitops-patch-path }}'
+          sed -i 's/# ${{ inputs.comment-label }}: .*/# ${{ inputs.comment-label }}: ${{ inputs.release-version }}/' './${{ inputs.gitops-patch-path }}'
 
       - name: Resolve image reference
         id: resolve_image
